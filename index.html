@@ -1,809 +1,222 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kalkulačka neapolské pizzy (100% biga)</title>
-  <style>
-    :root{--bg:#0b0c10;--card:#12141a;--muted:#7f8a9a;--text:#e9eef5;--accent:#6ee7b7;--accent2:#93c5fd;--danger:#f87171}
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(180deg,#0b0c10,#0e1116);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;color: #aab4c3;}
-    .wrap{max-width:1100px;margin:40px auto;padding:24px;position:relative}
-    header{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-    h1{font-size:clamp(22px,3vw,34px);margin:0}
-    .subheader{font-size:14px;color:var(--muted)}
-    .card{background:var(--card);border:1px solid #1f2430;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:18px}
-    .layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-    @media (max-width:980px){.layout{grid-template-columns:1fr}}
-    .form2{display:grid;grid-template-columns:1fr 1.1fr;column-gap:12px;row-gap:10px}
-    .form2 label{font-size:13px;color:var(--text);align-self:center;display:flex;align-items:center;gap:6px}
-    .muted{color:var(--muted)}
-    input,select{width:100%;padding:10px 12px;border-radius:12px;border: 1px solid #e9eef5;background: #e9eef5;color: #202635;outline:none}
-    input:focus,select:focus{border-color:var(--accent)}
-    .row{display:flex;gap:10px;flex-wrap:wrap}
-    .btn{appearance:none;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121a;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
-    .btn.secondary{background:#19202b;color:var(--text);border:1px solid #2a3342}
-    .btn.inline{padding:8px 12px}
-    table{width:100%;border-collapse:separate;border-spacing:0 8px}
-    th,td{text-align:left;padding:10px 12px}
-    thead th{font-size:12px;color:#aab4c3}
-    tbody tr{background:#0f131a;border:1px solid #202635}
-    tbody tr td:first-child{border-top-left-radius:10px;border-bottom-left-radius:10px}
-    tbody tr td:last-child{border-top-right-radius:10px;border-bottom-right-radius:10px}
-    .num{font-variant-numeric:tabular-nums}
-    .pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#18212d;border:1px solid #2a3342;font-size:12px}
-    .danger{color:#fff;background:linear-gradient(135deg,#f87171,#ef4444);border:0}
-    .plan{display:flex;flex-direction:column;gap:8px}
-    .plan-row{display:grid;grid-template-columns:2fr 1.3fr 1.3fr .9fr .9fr 3fr;gap:8px;align-items:center;background:#0f131a;border:1px solid #202635;border-radius:12px;padding:10px 12px}
-    .plan-row .title{font-weight:700}
-    .plan-head{display:grid;grid-template-columns:2fr 1.3fr 1.3fr .9fr .9fr 3fr;gap:8px;color:#aab4c3;font-size:12px;padding:0 4px;margin-bottom:6px}
-    /* tooltip */
-    .q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--accent2);color:var(--accent2);font-weight:800;font-size:12px;cursor:help}
-    .q::after{content:attr(data-tip);position:absolute;left:50%;bottom:150%;transform:translateX(-50%);min-width:220px;max-width:320px;padding:8px 10px;border-radius:8px;background:#1f2430;color:#fff;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-    .q:hover::after{opacity:1}
-    /* info btn & modal */
-    .btn-info{background:var(--accent2);color:#06121a;padding:8px 12px;border:none;border-radius:10px;cursor:pointer;font-size:13px;font-weight:700;margin:8px 0 10px 0}
-    .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:rgba(0,0,0,0.6)}
-    .modal-content{background-color:var(--card);margin:6% auto;padding:20px;border:1px solid #1f2430;border-radius:12px;width:90%;max-width:900px;color:var(--text);line-height:1.55}
-    .close{color:var(--muted);float:right;font-size:28px;font-weight:bold;cursor:pointer}
-    .close:hover{color:var(--accent)}
-    /* schema */
-    .flow{margin:8px 0 18px 0;background:#0f131a;border:1px solid #1f2430;border-radius:12px;padding:12px}
-    /* support btn */
-    .support-btn{display:inline-block;background:linear-gradient(135deg,#6ee7b7,#93c5fd);color:#06121a;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .15s ease}
-    .support-btn:hover{transform:scale(1.05)}
-    /* lang switch */
-    .lang-switch{position:absolute;right:24px;top:16px;background:#12141a;border:1px solid #273042;border-radius:999px;padding:4px 8px;display:flex;gap:6px;align-items:center}
-    .lang-switch button{background:transparent;border:0;cursor:pointer;font-size:18px;line-height:1;padding:4px;border-radius:8px}
-    .lang-switch button.active{outline:2px solid #93c5fd}
-  </style>
-</head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>L'Artigiano della Pizza v1.5 - Compact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ita-green: #008C45; --ita-white: #F4F5F0; --ita-red: #CD212A;
+            --terracotta: #E2725B; --dark-wood: #3E2723;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0ebe3;
+            background-image: radial-gradient(#dcd7cf 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--dark-wood);
+            margin: 0; padding: 5px; /* Snížen padding body */
+            display: flex; justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 380px; /* Zmenšeno z 450px na 380px */
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            text-align: center; font-size: 1.4rem; /* Zmenšeno z 2rem */
+            color: var(--ita-green); margin: 10px 0; /* Snížen margin */
+            text-transform: uppercase; letter-spacing: 1px;
+            border-bottom: 2px double var(--ita-red); padding-bottom: 5px;
+        }
+
+        .card {
+            background-color: white; border-radius: 0 0 15px 15px;
+            padding: 15px; /* Zmenšeno z 25px */
+            border-top: 8px solid var(--ita-green);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 12px; position: relative;
+        }
+
+        .card::before {
+            content: ''; position: absolute; top: -8px; right: 0; left: 0; height: 8px;
+            background: linear-gradient(to right, var(--ita-green) 33.3%, var(--ita-white) 33.3%, var(--ita-white) 66.6%, var(--ita-red) 66.6%);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .input-group { margin-bottom: 12px; display: flex; flex-direction: column; align-items: center; }
+        
+        label { 
+            width: 100%; text-align: center; font-weight: 600; 
+            margin-bottom: 4px; font-size: 0.75rem; /* Zmenšeno */
+            color: #777; text-transform: uppercase; 
+        }
+
+        input[type="number"] {
+            width: 100%; max-width: 280px; padding: 8px; /* Zmenšeno */
+            border: 2px solid #eee; border-radius: 10px;
+            font-size: 1.1rem; /* Zmenšeno z 1.3rem */
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-wood); text-align: center; outline: none;
+            background: #fafafa;
+        }
+
+        .hydro-info-container {
+            width: 100%; margin-top: 8px; padding: 8px 12px; 
+            background: #fdfdfd; border-radius: 10px; border: 1px solid #f0f0f0;
+        }
+        
+        .hydro-gauge-bar { height: 6px; width: 100%; background: #eee; border-radius: 3px; position: relative; }
+        
+        #hydroNeedle {
+            position: absolute; top: -5px; left: 64.5%; width: 3px; height: 16px;
+            background: var(--ita-red); border-radius: 2px;
+            transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #hydroDesc { 
+            text-align: center; font-size: 0.8rem; margin-top: 6px; 
+            font-weight: 600; font-style: italic; color: var(--ita-green);
+        }
+
+        .result-box {
+            background-color: white; padding: 12px 15px; /* Zmenšeno */
+            border-radius: 12px; margin-bottom: 10px;
+            border-left: 4px solid var(--terracotta);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .result-title {
+            font-family: 'Playfair Display', serif; color: var(--terracotta);
+            font-size: 1rem; margin-bottom: 8px; /* Zmenšeno */
+            border-bottom: 1px solid #f0f0f0; padding-bottom: 4px;
+        }
+        
+        .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #fafafa; }
+        .row span { font-weight: 300; font-size: 0.9rem; }
+        .row b { font-weight: 600; color: var(--dark-wood); font-size: 0.95rem; }
+        
+        .oil-note {
+            font-size: 0.75rem; color: #888; background: #fffcf5;
+            padding: 8px; border-radius: 6px; margin-top: 8px;
+            border: 1px solid #f0e6cc; line-height: 1.3;
+        }
+        
+        .oil-note b { color: var(--ita-green); }
+
+        .total-weight {
+            text-align: center; background: var(--ita-green); color: white;
+            padding: 12px; border-radius: 12px; font-weight: bold;
+            font-family: 'Playfair Display', serif; font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(0,140,69,0.2);
+        }
+
+        .footer-hint { text-align: center; color: #999; font-size: 0.7rem; margin-top: 15px; padding-bottom: 10px; }
+    </style>
+</head>
 <body>
-  <div class="wrap">
-    <header>
-      <!-- jazykový přepínač -->
-      <div class="lang-switch" id="langSwitch" title="Language">
-        <button data-lang="cs" aria-label="Čeština" title="Čeština" class="active">🇨🇿</button>
-        <button data-lang="en" aria-label="English" title="English">🇬🇧</button>
-      </div>
 
-      <h1 id="t_title">Neapolská pizza (100% biga) – kalkulačka</h1>
-      <!-- <div class="subheader" id="recipeInfo">Recept pro 4 pizzy, každá 280 g, cílová hydratace 66 %</div> -->
-      <button class="btn-info" id="openModal"><span id="t_modalBtn">Co je biga a jak funguje?</span></button>
-      <div style="margin-top:8px"><a class="support-btn" target="_blank" href="https://buymeacoffee.com/pizzalover" id="t_support">☕ Podpořit projekt</a></div>
+<div class="container">
+    <h1>Il Calcolatore di Vito</h1>
 
-      <!-- schéma procesu (s živými časy) -->
-      <div class="flow">
-        <svg id="flowSvg" viewBox="0 0 1200 120" width="100%" height="100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <style>
-              .node{fill:#12141a;stroke:#2a3342;stroke-width:2;rx:14;ry:14}
-              .text{fill:#e9eef5;font:600 12px system-ui}
-              .sub{fill:#b7c2d0;font:400 10px system-ui}
-              .arrow{stroke:#93c5fd;stroke-width:2;marker-end:url(#m)}
-            </style>
-            <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L9,3 z" fill="#93c5fd"/>
-            </marker>
-          </defs>
-          <!-- nodes -->
-          <rect x="20" y="20" width="180" height="70" class="node"/>
-          <text x="110" y="50" text-anchor="middle" class="text" id="svgLblBiga">Biga</text>
-          <text id="svgBiga" x="110" y="70" text-anchor="middle" class="sub">—</text>
-
-          <rect x="250" y="20" width="160" height="70" class="node"/>
-          <text x="330" y="50" text-anchor="middle" class="text" id="svgLblMix">Mix</text>
-          <text id="svgMix" x="330" y="70" text-anchor="middle" class="sub">~30 min</text>
-
-          <rect x="460" y="20" width="140" height="70" class="node"/>
-          <text x="530" y="50" text-anchor="middle" class="text" id="svgLblBulk">Bulk</text>
-          <text id="svgBulk" x="530" y="70" text-anchor="middle" class="sub">—</text>
-
-          <rect x="640" y="20" width="160" height="70" class="node"/>
-          <text x="720" y="50" text-anchor="middle" class="text" id="svgLblBall">Balling</text>
-          <text id="svgBalling" x="720" y="70" text-anchor="middle" class="sub">~15 min</text>
-
-          <rect x="840" y="20" width="170" height="70" class="node"/>
-          <text x="925" y="50" text-anchor="middle" class="text" id="svgLblProof">Proof (bochánky)</text>
-          <text id="svgProof" x="925" y="70" text-anchor="middle" class="sub">—</text>
-
-          <rect x="1050" y="20" width="120" height="70" class="node"/>
-          <text x="1110" y="50" text-anchor="middle" class="text" id="svgLblBake">Pečení</text>
-          <text id="svgBake" x="1110" y="70" text-anchor="middle" class="sub">60–90 s</text>
-
-          <!-- arrows -->
-          <line x1="200" y1="55" x2="250" y2="55" class="arrow"/>
-          <line x1="410" y1="55" x2="460" y2="55" class="arrow"/>
-          <line x1="600" y1="55" x2="640" y2="55" class="arrow"/>
-          <line x1="800" y1="55" x2="840" y2="55" class="arrow"/>
-          <line x1="1010" y1="55" x2="1050" y2="55" class="arrow"/>
-        </svg>
-      </div>
-    </header>
-
-    <!-- Rychlé nastavení porcí -->
-    <div class="card" style="margin-bottom:16px">
-      <div class="form2">
-        <label for="numPizzas" id="t_lbl_pizzas">Počet pizz</label>
-        <input id="numPizzas" type="number" min="1" step="1" value="4">
-
-        <label for="ballWeightQuick" id="t_lbl_ballWeightQuick">Hmotnost pizzy (g) <span class="q" id="tip_weight" data-tip="Doporučeno 240–280 g pro pravou napoletanu">?</span></label>
-        <input id="ballWeightQuick" type="number" min="180" max="400" step="10" value="280">
-
-        <label for="hydrationQuick" id="t_lbl_hydrQuick">Cílová hydratace (%) <span class="q" id="tip_hydr" data-tip="Doporučeno 60–70 %, ideálně 65–68 %">?</span></label>
-        <input id="hydrationQuick" type="number" min="55" max="75" step="0.5" value="66">
-      </div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn" id="quickCalc"><span id="t_btn_quick">Přepočítat</span></button>
-      </div>
-    </div>
-
-    <div class="layout">
-      <div class="left">
-        <div class="card" style="margin-bottom:16px">
-          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
-            <h3 id="t_hdr_basics" style="margin:0">Základní parametry</h3>
-            <button class="btn inline" id="recalcBasics"><span id="t_btn_recalc">Přepočítat</span></button>
-          </div>
-          <div class="form2">
-            <label for="flour" id="t_lbl_flour">Celková mouka (g) <span class="q" id="tip_flour" data-tip="Odvozeno podle počtu a hmotnosti pizz">?</span></label>
-            <input id="flour" type="number" min="100" step="1" value="665">
-
-            <label for="hydration" id="t_lbl_hydr">Cílová hydratace celkem (%) <span class="q" id="tip_hydr2" data-tip="60–70 %, typicky 65–68 %">?</span></label>
-            <input id="hydration" type="number" min="55" max="75" step="0.5" value="66">
-
-            <label for="saltPct" id="t_lbl_salt">Sůl (% z mouky) <span class="q" id="tip_salt" data-tip="2.3–2.8 %, klasika 2.5 %">?</span></label>
-            <input id="saltPct" type="number" min="1.8" max="3.0" step="0.1" value="2.5">
-
-            <label for="yeastBiga" id="t_lbl_yb">Droždí v biga (g) <span class="q" id="tip_yb" data-tip="~0.1 % čerstvého / kg mouky (cca 1 g / kg)">?</span></label>
-            <input id="yeastBiga" type="number" min="0" step="0.1" value="1">
-
-            <label for="yeastFinal" id="t_lbl_yf">Droždí do finálního těsta (g) <span class="q" id="tip_yf" data-tip="Obvykle 0 g; volitelně do 0.05 %">?</span></label>
-            <input id="yeastFinal" type="number" min="0" step="0.1" value="0">
-
-            <label for="ballWeight" id="t_lbl_ballWeight">Hmotnost 1 bochánku (g) <span class="q" id="tip_ball" data-tip="240–280 g na 30–33 cm pizzu">?</span></label>
-            <input id="ballWeight" type="number" min="180" max="400" step="10" value="280">
-          </div>
-          <p class="muted" id="t_biga_note" style="margin-top:10px">Biga je tuhá na <strong>45&nbsp;% hydratace</strong>. Celkovou hydrataci nastav výše (doporučeno 65–68&nbsp;% pro napoletanu).</p>
+    <div class="card">
+        <div class="input-group">
+            <label>Počet porcí (pizz)</label>
+            <input type="number" id="servings" value="8" step="1" min="1" oninput="calculate()">
         </div>
 
-        <div class="card" style="margin-bottom:16px">
-          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
-            <h3 id="t_hdr_mode" style="margin:0">Fermentační režim bigy</h3>
-            <button class="btn inline" id="applyMode"><span id="t_btn_apply">Přepočítat</span></button>
-          </div>
-          <div class="row" style="gap:16px;align-items:center">
-            <label style="gap:8px"><input type="radio" name="mode" id="modeCold" value="cold"> <span id="t_mode_cold">Biga v lednici (5–7 °C)</span></label>
-            <label style="gap:8px"><input type="radio" name="mode" id="modeRoom" value="room" checked> <span id="t_mode_room">Biga pokojová (18–20 °C)</span></label>
-          </div>
-          <p class="muted" id="t_mode_note" style="margin-top:10px">Režim určuje délku a teplotu bigy i fermentace bochánků. Ve studeném režimu appka počítá s temperací 2–3 h před pečením.</p>
-
-          <!-- skrytá technická pole -->
-          <div style="display:none">
-            <input id="bigaHours" type="number" value="18">
-            <input id="bigaTemp" type="number" value="18">
-            <input id="bulkHours" type="number" value="1.5">
-            <input id="bulkTemp" type="number" value="22">
-            <input id="ballsHours" type="number" value="16">
-            <input id="ballsTemp" type="number" value="20">
-          </div>
+        <div class="input-group">
+            <label>Váha bochánku (g)</label>
+            <input type="number" id="ballWeight" value="325" step="5" min="200" oninput="calculate()">
         </div>
 
-        <div class="card" style="margin-bottom:16px">
-          <h3 id="t_hdr_bake" style="margin:0 0 10px 0">Cíl pečení (vyber čas do pece)</h3>
-          <div class="form2">
-            <label for="bakeDate" id="t_lbl_bdate">Datum pečení</label>
-            <input id="bakeDate" type="date">
-
-            <label for="bakeTime" id="t_lbl_btime">Čas pečení</label>
-            <input id="bakeTime" type="time" step="1800" placeholder="hh:mm">
-          </div>
-          <div class="row" style="margin-top:12px">
-            <button class="btn" id="calc"><span id="t_btn_calc">Spočítat plán zpětně</span></button>
-           <!-- <button class="btn secondary" id="roundNow"><span id="t_btn_round">Nastavit na dnes + nejbližší půlhodinu</span></button> -->
-          </div>
-          <p class="muted" id="t_bake_note" style="margin-top:10px">Zadej, kdy chceš vkládat pizzu do pece. Appka dopočítá, kdy začít s bigou a naváže všechny kroky.</p>
+        <div class="input-group">
+            <label>Hydratace (%)</label>
+            <input type="number" id="hydration" value="64.5" step="0.5" oninput="calculate()">
+            
+            <div class="hydro-info-container">
+                <div class="hydro-gauge-bar"><div id="hydroNeedle"></div></div>
+                <div id="hydroDesc">Preparazione...</div>
+            </div>
         </div>
-      </div>
-
-      <div class="right">
-        <div class="card">
-          <h3 id="t_hdr_ings" style="margin:0 0 12px 0">Ingredience (výpočet)</h3>
-          <table><tbody id="ingredients"></tbody></table>
-        </div>
-      </div>
     </div>
 
-    <div class="card" style="margin-top:16px">
-      <h3 id="t_hdr_plan" style="margin:0 0 12px 0">Plán krok za krokem</h3>
-      <div class="plan-head">
-        <div id="t_ph1">Fáze</div>
-        <div id="t_ph2">Začátek</div>
-        <div id="t_ph3">Konec</div>
-        <div id="t_ph4">Trvání</div>
-        <div id="t_ph5">Teplota</div>
-        <div id="t_ph6">Poznámka</div>
-      </div>
-      <div id="plan" class="plan"></div>
+    <div id="output"></div>
+
+    <div class="footer-hint">
+        <i>"La pizza è un'arte, non un semplice pasto."</i>
     </div>
+</div>
 
-    <footer style="margin-top:18px" class="muted" id="t_footer">
-      Postup: Biga 45% → po fermentaci rozpustit sůl ve vodě, rozpadnout bigu ve vodě, domíchat → bulk → bochánky → fermentace bochánků → péct 430–480 °C / 60–90 s.
-    </footer>
-  </div>
+<script>
+    function updateGauge(percent) {
+        const needle = document.getElementById('hydroNeedle');
+        const desc = document.getElementById('hydroDesc');
+        let pos = ((percent - 50) / (85 - 50)) * 100;
+        needle.style.left = Math.max(0, Math.min(98, pos)) + '%';
 
-  <!-- Modal s vysvětlením bigy + tabulka -->
-  <div id="bigaModal" class="modal">
-    <div class="modal-content">
-      <span class="close" id="closeModal">&times;</span>
-      <h2 id="t_mh2">Co je biga a jak funguje?</h2>
-      <h3 id="t_m1">1️⃣ Co je biga</h3>
-      <p id="t_m1p">Biga je italské tuhé předtěsto (obvykle hydratace kolem 45–50 %), které se připraví předem – mouka, voda a malé množství droždí. Nechává se fermentovat 12–24 h, aby se rozvinula chuť, vůně a struktura těsta. Používá se nejen na pizzu, ale i na focacciu a některé druhy chleba.</p>
-      <h3 id="t_m2">2️⃣ Co znamená „100 % biga“</h3>
-      <p id="t_m2p">Číslo udává podíl mouky v hlavním těstě, který pochází z bigy. 100 % biga znamená, že veškerá mouka receptu projde nejdřív přes fázi bigy. <em>Příklad:</em> pokud máš recept na těsto z 1 kg mouky, nejprve z ní uděláš bigu, necháš ji uzrát a teprve potom bigu použiješ k vypracování finálního těsta.</p>
-      <h3 id="t_m3">3️⃣ Může být méně než 100 %?</h3>
-      <ul id="t_m3ul">
-        <li>30 % biga → jemné zlepšení chuti, méně intenzivní fermentace.</li>
-        <li>50 % biga → silnější aroma, lepší struktura.</li>
-        <li>70–80 % biga → velmi výrazná chuť, pevnější lepková síť.</li>
-        <li>100 % biga → maximální využití předtěsta, provzdušněná střída, delší fermentace, náročnější na teplotu a práci.</li>
-      </ul>
-      <h3 id="t_m4">4️⃣ Jak to funguje</h3>
-      <p id="t_m4p">Biga během své fermentace nastartuje enzymatické procesy → vzniká víc aromatických látek a lepší pružnost těsta. Když pak zaděláš finální těsto pouze z bigy, získáš:</p>
-      <ul id="t_m4ul">
-        <li>výraznou vůni,</li>
-        <li>jemnou, ale pružnou střídku,</li>
-        <li>lepší stravitelnost (část škrobů je už rozložená).</li>
-      </ul>
-      <p id="t_m4warn"><strong>Nevýhoda:</strong> je méně „odpustivá“ – chyby v hydrataci/teplotě jsou viditelnější než u nižšího podílu bigy.</p>
-
-      <h3 style="margin-top:16px" id="t_tab_hdr">Tabulka: pizza podle podílu bigy</h3>
-      <div style="overflow:auto">
-        <table style="width:100%;border-collapse:separate;border-spacing:0 8px">
-          <thead>
-            <tr style="background:#0f131a;border:1px solid #202635">
-              <th id="t_th1">Podíl bigy (z mouky)</th>
-              <th id="t_th2">Typická chuť a vůně</th>
-              <th id="t_th3">Struktura těsta</th>
-              <th id="t_th4">Obtížnost práce</th>
-              <th id="t_th5">Fermentace a časování</th>
-              <th id="t_th6">Vhodné pro</th>
-            </tr>
-          </thead>
-          <tbody id="t_tableBody">
-            <tr style="background:#0f131a;border:1px solid #202635"><td>30 %</td><td>Jemné aroma, mírně sladové a máslové tóny</td><td>Trochu lepší pružnost než přímá metoda</td><td>Nízká – odpustí chyby</td><td>Krátká, stačí 12–16 h biga + 2–4 h kynutí</td><td>Začátečníci, rychlejší příprava</td></tr>
-            <tr style="background:#0f131a;border:1px solid #202635"><td>50 %</td><td>Výraznější chuť, jemná kyselinka</td><td>Dobře provzdušněná střídka, pružná kůrka</td><td>Střední – hlídat hydrataci</td><td>16–18 h biga + 4–6 h kynutí</td><td>Vyvážený kompromis</td></tr>
-            <tr style="background:#0f131a;border:1px solid #202635"><td>70 %</td><td>Intenzivní vůně, komplexní chuť</td><td>Velké nepravidelné bubliny, velmi pružná střídka</td><td>Vyšší – citlivé na teplotu a hydrataci</td><td>18–20 h biga + 5–8 h kynutí</td><td>Pokročilí domácí pekaři</td></tr>
-            <tr style="background:#0f131a;border:1px solid #202635"><td>100 %</td><td>Maximální aroma, hluboká a komplexní chuť</td><td>Extrémně provzdušněná, lehká, ale pružná střídka</td><td>Vysoká – malá chyba ⇒ přetěsto</td><td>20–24 h biga + 6–12 h kynutí</td><td>Profesionálové, precizní časování</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // utils
-    const $ = sel => document.querySelector(sel);
-    const hours = h => h*3600*1000;
-    let currentLang = 'cs';
-    const LOCALE = { cs: 'cs-CZ', en: 'en-GB' };
-
-    // texty CZE/ENG (vše viditelné)
-    const STR = {
-      cs: {
-        title:'Neapolská pizza (100% biga) – kalkulačka',
-        support:'☕ Podpořit projekt',
-        modalBtn:'Co je biga a jak funguje?',
-        // svg labels
-        svgMix:'Mix', svgBulk:'Bulk', svgBall:'Balling', svgProof:'Proof (bochánky)', svgBake:'Pečení',
-        // quick
-        lbl_pizzas:'Počet pizz',
-        lbl_ballWeightQuick:'Hmotnost pizzy (g)',
-        tip_weight:'Doporučeno 240–280 g pro pravou napoletanu',
-        lbl_hydrQuick:'Cílová hydratace (%)',
-        tip_hydr:'Doporučeno 60–70 %, ideálně 65–68 %',
-        btn_quick:'Přepočítat',
-        // basics
-        hdr_basics:'Základní parametry', btn_recalc:'Přepočítat',
-        lbl_flour:'Celková mouka (g)', tip_flour:'Odvozeno podle počtu a hmotnosti pizz',
-        lbl_hydr:'Cílová hydratace celkem (%)', tip_hydr2:'60–70 %, typicky 65–68 %',
-        lbl_salt:'Sůl (% z mouky)', tip_salt:'2.3–2.8 %, klasika 2.5 %',
-        lbl_yb:'Droždí v biga (g)', tip_yb:'~0.1 % čerstvého / kg mouky (cca 1 g / kg)',
-        lbl_yf:'Droždí do finálního těsta (g)', tip_yf:'Obvykle 0 g; volitelně do 0.05 %',
-        lbl_ballWeight:'Hmotnost 1 bochánku (g)', tip_ball:'240–280 g na 30–33 cm pizzu',
-        biga_note:'Biga je tuhá na <strong>45&nbsp;% hydratace</strong>. Celkovou hydrataci nastav výše (doporučeno 65–68&nbsp;% pro napoletanu).',
-        // mode
-        hdr_mode:'Fermentační režim bigy', btn_apply:'Přepočítat',
-        mode_cold:'Biga v lednici (5–7 °C)', mode_room:'Biga pokojová (18–20 °C)',
-        mode_note:'Režim určuje délku a teplotu bigy i fermentace bochánků. Ve studeném režimu appka počítá s temperací 2–3 h před pečením.',
-        // bake
-        hdr_bake:'Cíl pečení (vyber čas do pece)',
-        lbl_bdate:'Datum pečení', lbl_btime:'Čas pečení',
-        btn_calc:'Spočítat plán zpětně', btn_round:'Nastavit na dnes + nejbližší půlhodinu',
-        bake_note:'Zadej, kdy chceš vkládat pizzu do pece. Appka dopočítá, kdy začít s bigou a naváže všechny kroky.',
-        // ingredients
-        hdr_ings:'Ingredience (výpočet)',
-        ing_hyd:'Celková hydratace',
-        ing_biga_flour:'Biga – mouka',
-        ing_biga_water:'Biga – voda (45%)',
-        ing_final_water:'Voda do finálního těsta',
-        ing_salt:'Sůl',
-        ing_y_biga:'Droždí – biga',
-        ing_y_final:'Droždí – finální těsto',
-        ing_separator:'—',
-        ing_total:'Odhad celkové hmotnosti těsta',
-        ing_balls:'Odhad počtu bochánků',
-        warn_hyd:'Pozn.: Mimo obvyklé rozmezí hydratace neapolské pizzy (60–70%).',
-        // plan
-        hdr_plan:'Plán krok za krokem',
-        ph1:'Fáze', ph2:'Začátek', ph3:'Konec', ph4:'Trvání', ph5:'Teplota', ph6:'Poznámka',
-        st_mix_biga:'Zamíchat bigu',
-        st_biga:'Fermentace biga',
-        st_mix:'Míchání finálního těsta',
-        st_bulk:'Bulk fermentace',
-        st_balling:'Dělení na bochánky',
-        st_proof:'Fermentace bochánků',
-        st_bake:'Pec – vložit pizzu',
-        note_mix_biga:'Mouka + voda 45% + droždí → jen natrhat.',
-        note_biga:'Fermentuj přikryté.',
-        note_mix:'Sůl do vody → rozpadnout bigu → domíchat.',
-        note_bulk:'Nechat mírně zrůst.',
-        note_balling:'~250–300 g bochánky do krabice.',
-        note_proof:'Před pečením nezatěžovat; formovat jemně.',
-        note_bake:'Margherita: rajčata, fior di latte/bufala, bazalka, EVOO.',
-        footer:'Postup: Biga 45% → po fermentaci rozpustit sůl ve vodě, rozpadnout bigu ve vodě, domíchat → bulk → bochánky → fermentace bochánků → péct 430–480 °C / 60–90 s.',
-        // modal
-        mh2:'Co je biga a jak funguje?', m1:'1️⃣ Co je biga',
-        m1p:'Biga je italské tuhé předtěsto (obvykle hydratace kolem 45–50 %), které se připraví předem – mouka, voda a malé množství droždí. Nechává se fermentovat 12–24 h, aby se rozvinula chuť, vůně a struktura těsta. Používá se nejen na pizzu, ale i na focacciu a některé druhy chleba.',
-        m2:'2️⃣ Co znamená „100 % biga“',
-        m2p:'Číslo udává podíl mouky v hlavním těstě, který pochází z bigy. 100 % biga znamená, že veškerá mouka receptu projde nejdřív přes fázi bigy. Příklad: pokud máš recept na těsto z 1 kg mouky, nejprve z ní uděláš bigu, necháš ji uzrát a teprve potom bigu použiješ k vypracování finálního těsta.',
-        m3:'3️⃣ Může být méně než 100 %?',
-        m3li:[
-          '30 % biga → jemné zlepšení chuti, méně intenzivní fermentace.',
-          '50 % biga → silnější aroma, lepší struktura.',
-          '70–80 % biga → velmi výrazná chuť, pevnější lepková síť.',
-          '100 % biga → maximální využití předtěsta, provzdušněná střída, delší fermentace, náročnější na teplotu a práci.'
-        ],
-        m4:'4️⃣ Jak to funguje',
-        m4p:'Biga během své fermentace nastartuje enzymatické procesy → vzniká víc aromatických látek a lepší pružnost těsta. Když pak zaděláš finální těsto pouze z bigy, získáš:',
-        m4ul:['výraznou vůni,','jemnou, ale pružnou střídku,','lepší stravitelnost (část škrobů je už rozložená).'],
-        m4warn:'Nevýhoda: je méně „odpustivá“ – chyby v hydrataci/teplotě jsou viditelnější než u nižšího podílu bigy.',
-        tab_hdr:'Tabulka: pizza podle podílu bigy',
-        th1:'Podíl bigy (z mouky)', th2:'Typická chuť a vůně', th3:'Struktura těsta', th4:'Obtížnost práce', th5:'Fermentace a časování', th6:'Vhodné pro',
-        tab_rows:[
-          ['30 %','Jemné aroma, mírně sladové a máslové tóny','Trochu lepší pružnost než přímá metoda','Nízká – odpustí chyby','Krátká, stačí 12–16 h biga + 2–4 h kynutí','Začátečníci, rychlejší příprava'],
-          ['50 %','Výraznější chuť, jemná kyselinka','Dobře provzdušněná střídka, pružná kůrka','Střední – hlídat hydrataci','16–18 h biga + 4–6 h kynutí','Vyvážený kompromis'],
-          ['70 %','Intenzivní vůně, komplexní chuť','Velké nepravidelné bubliny, velmi pružná střídka','Vyšší – citlivé na teplotu a hydrataci','18–20 h biga + 5–8 h kynutí','Pokročilí domácí pekaři'],
-          ['100 %','Maximální aroma, hluboká a komplexní chuť','Extrémně provzdušněná, lehká, ale pružná střídka','Vysoká – malá chyba ⇒ přetěsto','20–24 h biga + 6–12 h kynutí','Profesionálové, precizní časování']
-        ]
-      },
-      en: {
-        title:'Neapolitan Pizza (100% biga) – Calculator',
-        support:'☕ Support the project',
-        modalBtn:'What is biga and how does it work?',
-        // svg labels
-        svgMix:'Mix', svgBulk:'Bulk', svgBall:'Balling', svgProof:'Proof (dough balls)', svgBake:'Bake',
-        // quick
-        lbl_pizzas:'Number of pizzas',
-        lbl_ballWeightQuick:'Pizza weight (g)',
-        tip_weight:'Recommended 240–280 g for true Napoletana',
-        lbl_hydrQuick:'Target hydration (%)',
-        tip_hydr:'Recommended 60–70%, ideally 65–68%',
-        btn_quick:'Recalculate',
-        // basics
-        hdr_basics:'Basic parameters', btn_recalc:'Recalculate',
-        lbl_flour:'Total flour (g)', tip_flour:'Derived from pizza count and size',
-        lbl_hydr:'Total hydration (%)', tip_hydr2:'60–70%, typically 65–68%',
-        lbl_salt:'Salt (% of flour)', tip_salt:'2.3–2.8%, classic 2.5%',
-        lbl_yb:'Yeast in biga (g)', tip_yb:'~0.1% fresh yeast / kg flour (~1 g / kg)',
-        lbl_yf:'Yeast in final dough (g)', tip_yf:'Usually 0 g; optionally up to 0.05%',
-        lbl_ballWeight:'One dough ball (g)', tip_ball:'240–280 g for 30–33 cm pizza',
-        biga_note:'Biga is stiff at <strong>45% hydration</strong>. Set overall hydration above (65–68% recommended).',
-        // mode
-        hdr_mode:'Biga fermentation mode', btn_apply:'Apply',
-        mode_cold:'Biga in fridge (5–7 °C)', mode_room:'Room-temp biga (18–20 °C)',
-        mode_note:'Mode sets time & temperature for biga and dough balls. Cold mode adds a 2–3 h temper before baking.',
-        // bake
-        hdr_bake:'Baking target (choose oven time)',
-        lbl_bdate:'Baking date', lbl_btime:'Baking time',
-        btn_calc:'Back-calculate plan', btn_round:'Set to today + nearest half-hour',
-        bake_note:'Choose when you want to load pizza into the oven. The app back-calculates when to start the biga and links all steps.',
-        // ingredients
-        hdr_ings:'Ingredients (calculation)',
-        ing_hyd:'Total hydration',
-        ing_biga_flour:'Biga – flour',
-        ing_biga_water:'Biga – water (45%)',
-        ing_final_water:'Water to final dough',
-        ing_salt:'Salt',
-        ing_y_biga:'Yeast – biga',
-        ing_y_final:'Yeast – final dough',
-        ing_separator:'—',
-        ing_total:'Estimated total dough mass',
-        ing_balls:'Estimated number of balls',
-        warn_hyd:'Note: Outside typical hydration range for Neapolitan pizza (60–70%).',
-        // plan
-        hdr_plan:'Step-by-step plan',
-        ph1:'Stage', ph2:'Start', ph3:'End', ph4:'Duration', ph5:'Temp', ph6:'Note',
-        st_mix_biga:'Mix biga',
-        st_biga:'Biga fermentation',
-        st_mix:'Mix final dough',
-        st_bulk:'Bulk',
-        st_balling:'Balling',
-        st_proof:'Ball proof',
-        st_bake:'Bake – load pizza',
-        note_mix_biga:'Flour + 45% water + yeast → just shaggy mass.',
-        note_biga:'Ferment covered.',
-        note_mix:'Salt into water → break biga → finish mixing.',
-        note_bulk:'Let it rise slightly.',
-        note_balling:'~250–300 g balls into tray.',
-        note_proof:'Handle gently before baking; shape softly.',
-        note_bake:'Margherita: tomatoes, fior di latte/bufala, basil, EVOO.',
-        footer:'Workflow: Biga 45% → dissolve salt in water, break biga in water, finish mixing → bulk → balling → ball proof → bake 430–480 °C / 60–90 s.',
-        // modal
-        mh2:'What is biga and how does it work?', m1:'1️⃣ What is biga',
-        m1p:'Biga is an Italian stiff preferment (typically 45–50% hydration) made from flour, water and a little yeast. It ferments 12–24 h to develop flavour, aroma and structure. Used for pizza, focaccia and some breads.',
-        m2:'2️⃣ What does “100% biga” mean',
-        m2p:'It is the share of flour in the main dough that comes from biga. 100% biga means all flour is pre-fermented as biga before mixing the final dough.',
-        m3:'3️⃣ Can it be less than 100%?',
-        m3li:[
-          '30% biga → gentle flavour improvement, milder fermentation.',
-          '50% biga → stronger aroma, better structure.',
-          '70–80% biga → very pronounced flavour, firmer gluten network.',
-          '100% biga → maximum preferment use, airy crumb, longer timing, more sensitive handling.'
-        ],
-        m4:'4️⃣ How it works',
-        m4p:'During fermentation, biga kick-starts enzymes → more aroma and elasticity. Using only biga for the final dough brings:',
-        m4ul:['distinct aroma,','a light yet elastic crumb,','better digestibility (partial starch breakdown).'],
-        m4warn:'Downside: less forgiving — hydration/temperature mistakes show more than with lower biga share.',
-        tab_hdr:'Table: pizza by biga percentage',
-        th1:'Share of biga (of flour)', th2:'Typical flavour & aroma', th3:'Dough structure', th4:'Work difficulty', th5:'Fermentation & timing', th6:'Best for',
-        tab_rows:[
-          ['30%','Gentle aroma, slight malty/buttery notes','Slightly better elasticity than direct method','Low – forgiving','Short; 12–16 h biga + 2–4 h proof','Beginners, quicker prep'],
-          ['50%','More pronounced flavour, mild acidity','Well-aerated crumb, elastic crust','Medium – watch hydration','16–18 h biga + 4–6 h proof','Balanced compromise'],
-          ['70%','Intense aroma, complex flavour','Large irregular bubbles, very elastic crumb','Higher – temperature/hydration sensitive','18–20 h biga + 5–8 h proof','Advanced home bakers'],
-          ['100%','Maximum aroma, deep complex flavour','Extremely aerated, light yet elastic crumb','High – small mistake ⇒ overferment','20–24 h biga + 6–12 h proof','Pros, precise timing']
-        ]
-      }
-    };
-
-    const fmt = d => new Intl.DateTimeFormat(LOCALE[currentLang], {dateStyle:'medium', timeStyle:'short'}).format(d);
-
-    // režimy (časování)
-    const MODES = {
-      room: { label:'room', bigaHours:18, bigaTemp:18, bulkHours:1.5, bulkTemp:22, ballsHours:16, ballsTemp:20, temperHours:0 },
-      cold: { label:'cold', bigaHours:22, bigaTemp:6,  bulkHours:1.5, bulkTemp:22, ballsHours:20, ballsTemp:6,  temperHours:2.5 }
-    };
-    let currentMode = 'room';
-
-    // modal
-    (function(){
-      const biga = $('#bigaModal');
-      $('#openModal').addEventListener('click', ()=> biga.style.display='block');
-      $('#closeModal').addEventListener('click', ()=> biga.style.display='none');
-      window.addEventListener('click', (e)=>{ if(e.target===biga) biga.style.display='none'; });
-    })();
-
-    function roundToHalfHour(date){
-      const copy = new Date(date);
-      const mins = copy.getMinutes();
-      const add = mins % 30 === 0 ? 0 : (30 - (mins % 30));
-      copy.setMinutes(mins + add, 0, 0);
-      return copy;
-    }
-    function setBakeToNextHalfHour(){
-      const now = roundToHalfHour(new Date());
-      const y = now.getFullYear();
-      const m = String(now.getMonth()+1).padStart(2,'0');
-      const d = String(now.getDate()).padStart(2,'0');
-      const hh = String(now.getHours()).padStart(2,'0');
-      const mm = String(now.getMinutes()).padStart(2,'0');
-      $('#bakeDate').value = `${y}-${m}-${d}`;
-      $('#bakeTime').value = `${hh}:${mm}`;
-    }
-    function readBakeDateTime(){
-      let dateStr = $('#bakeDate').value;
-      let timeStr = $('#bakeTime').value;
-      if(!dateStr || !timeStr){ setBakeToNextHalfHour(); dateStr = $('#bakeDate').value; timeStr = $('#bakeTime').value; }
-      const [Y,M,D] = dateStr.split('-').map(n=>+n);
-      const [h,m] = timeStr.split(':').map(n=>+n);
-      return new Date(Y, M-1, D, h, m, 0, 0);
-    }
-    function bigh(h){ const H=Math.floor(h), M=Math.round((h-H)*60); return `${H} h ${String(M).padStart(2,'0')} m`; }
-
-    function updateFlow({bigaH, bulkH, ballsH}){
-      $('#svgLblMix').textContent  = STR[currentLang].svgMix;
-      $('#svgLblBulk').textContent = STR[currentLang].svgBulk;
-      $('#svgLblBall').textContent = STR[currentLang].svgBall;
-      $('#svgLblProof').textContent= STR[currentLang].svgProof;
-      $('#svgLblBake').textContent = STR[currentLang].svgBake;
-      $('#svgBiga').textContent = `${bigh(bigaH)} · ${MODES[currentMode].bigaTemp} °C`;
-      $('#svgBulk').textContent = `${bigh(bulkH)}`;
-      $('#svgBalling').textContent = `~15 min`;
-      const temper = MODES[currentMode].temperHours;
-      $('#svgProof').textContent = temper>0 ? `${bigh(ballsH)} + temper ${bigh(temper)}` : `${bigh(ballsH)}`;
-      $('#svgMix').textContent = `~30 min`;
-      $('#svgBake').textContent = `60–90 s`;
+        if (percent < 55) { desc.innerText = "⚠️ Molto secco"; desc.style.color = "#800000"; }
+        else if (percent < 61) { desc.innerText = "Stile Croccante"; desc.style.color = "#5d4037"; }
+        else if (percent < 68) { desc.innerText = "🎯 Vera Napoletana"; desc.style.color = "var(--ita-green)"; }
+        else if (percent < 75) { desc.innerText = "Bordo Canotto"; desc.style.color = "#00695c"; }
+        else { desc.innerText = "💧 Troppo bagnato"; desc.style.color = "#01579b"; }
     }
 
-    function compute(){
-      const flour = +$('#flour').value;
-      const hydrPct = +$('#hydration').value/100;
-      const saltPct = +$('#saltPct').value/100;
-      const yeastBiga = +$('#yeastBiga').value;
-      const yeastFinal = +$('#yeastFinal').value;
-      const ballWeight = +$('#ballWeight').value;
-      const bigaH = +$('#bigaHours').value;
-      const bulkH = +$('#bulkHours').value;
-      const ballsH = +$('#ballsHours').value;
-      const tBake = readBakeDateTime();
+    function calculate() {
+        const servings = parseFloat(document.getElementById('servings').value) || 0;
+        const ballWeight = parseFloat(document.getElementById('ballWeight').value) || 0;
+        const hydroPercent = parseFloat(document.getElementById('hydration').value) || 0;
+        
+        updateGauge(hydroPercent);
 
-      const mixH = 0.5, ballingH = 0.25, bigaMixH = 0.1667;
-      const tBallsEnd = new Date(tBake);
-      const tBalling = new Date(tBallsEnd.getTime() - hours(ballsH) - hours(MODES[currentLang==='cs'?currentMode:currentMode].temperHours));
-      const tBulkEnd = new Date(tBalling.getTime() - hours(ballingH));
-      const tBulkStart = new Date(tBulkEnd.getTime() - hours(bulkH));
-      const tMixEnd = new Date(tBulkStart);
-      const tMixStart = new Date(tMixEnd.getTime() - hours(mixH));
-      const tBigaEnd = new Date(tMixStart);
-      const tBigaStart = new Date(tBigaEnd.getTime() - hours(bigaH));
-      const tBigaMixEnd = new Date(tBigaStart.getTime() - hours(0) + hours(bigaMixH));
+        const h = hydroPercent / 100;
+        const totalTarget = servings * ballWeight;
+        
+        const divisor = 1 + h + 0.0258 + 0.0032 + 0.0032;
+        const totalFlour = totalTarget / divisor;
+        const totalWater = totalFlour * h;
 
-      const bigaWater = flour * 0.45;
-      const totalWater = flour * hydrPct;
-      const finalWater = Math.max(0, totalWater - bigaWater);
-      const salt = flour * saltPct;
-      const doughWeight = flour + totalWater + salt + yeastBiga + yeastFinal;
-      const estBalls = Math.max(1, Math.round(doughWeight / ballWeight));
+        const pFlour = 37.5 * servings;
+        const pWater = pFlour;
+        const yeast = totalFlour * 0.0032;
+        const honey = totalFlour * 0.0032;
+        const salt = totalFlour * 0.0258;
+        const oil = totalFlour * 0.02;
 
-      
-      // recipeInfo (lokalizováno)
-      // const info = currentLang==='cs'
-      //  ? `Recept pro ${estBalls} pizzy, každá ${ballWeight} g, cílová hydratace ${(hydrPct*100).toFixed(1)} %`
-      // : `Recipe for ${estBalls} pizzas, each ${ballWeight} g, target hydration ${(hydrPct*100).toFixed(1)} %`;
-      // $('#recipeInfo').textContent = info;
+        const mFlour = totalFlour - pFlour;
+        const mWater = totalWater - pWater;
 
+        document.getElementById('output').innerHTML = `
+            <div class="result-box">
+                <div class="result-title">Parte 1: Il Poolish</div>
+                <div class="row"><span>Voda (vlažná)</span> <b>${pWater.toFixed(0)} g</b></div>
+                <div class="row"><span>Sušené droždí</span> <b>${yeast.toFixed(1)} g</b></div>
+                <div class="row"><span>Med</span> <b>${honey.toFixed(1)} g</b></div>
+                <div class="row"><span>Mouka "00"</span> <b>${pFlour.toFixed(0)} g</b></div>
+            </div>
 
-      // ingredience (lokalizované popisky)
-      const rows = [
-        [STR[currentLang].ing_hyd, `${(hydrPct*100).toFixed(1)} %`],
-        [STR[currentLang].ing_biga_flour, `${flour.toFixed(0)} g`],
-        [STR[currentLang].ing_biga_water, `${bigaWater.toFixed(0)} g`],
-        [STR[currentLang].ing_final_water, `${finalWater.toFixed(0)} g`],
-        [`${STR[currentLang].ing_salt} (${(saltPct*100).toFixed(1)}%)`, `${salt.toFixed(0)} g`],
-        [STR[currentLang].ing_y_biga, `${yeastBiga.toFixed(1)} g`],
-        [STR[currentLang].ing_y_final, `${yeastFinal.toFixed(1)} g`],
-        [STR[currentLang].ing_separator, STR[currentLang].ing_separator],
-        [STR[currentLang].ing_total, `${doughWeight.toFixed(0)} g`],
-        [`${STR[currentLang].ing_balls} (~${ballWeight} g)`, `${estBalls}`],
-      ];
-      $('#ingredients').innerHTML = rows.map(([k,v])=>`<tr><td>${k}</td><td class="num">${v}</td></tr>`).join('');
+            <div class="result-box">
+                <div class="result-title">Parte 2: L'Impasto Finale</div>
+                <div class="row"><span>Voda (studená)</span> <b>${mWater.toFixed(0)} g</b></div>
+                <div class="row"><span>Sůl (mořská)</span> <b>${salt.toFixed(0)} g</b></div>
+                <div class="row"><span>Mouka "00"</span> <b>${mFlour.toFixed(0)} g</b></div>
+                <div class="oil-note">
+                    <b>Olio d'Oliva:</b> Lze nahradit <b>${oil.toFixed(0)} g</b> vody olejem.
+                </div>
+            </div>
 
-      if((hydrPct*100 < 60 || hydrPct*100 > 70)){
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td colspan="2"><span class="pill danger">${STR[currentLang].warn_hyd}</span></td>`;
-        $('#ingredients').appendChild(tr);
-      }
-
-      const proofTemp = MODES[currentMode].temperHours>0
-        ? `${MODES[currentMode].ballsTemp} °C → temper ${bigh(MODES[currentMode].temperHours)} @ 20–22 °C`
-        : `${MODES[currentMode].ballsTemp} °C`;
-
-      // plán (lokalizované názvy a poznámky)
-      const plan = [
-        {phase:STR[currentLang].st_mix_biga, start:tBigaStart, end:tBigaMixEnd, dur:bigh(bigaMixH), temp:`${MODES[currentMode].bigaTemp} °C`, note:STR[currentLang].note_mix_biga},
-        {phase:STR[currentLang].st_biga,     start:tBigaStart, end:tBigaEnd,    dur:bigh(bigaH),    temp:`${MODES[currentMode].bigaTemp} °C`, note:STR[currentLang].note_biga},
-        {phase:STR[currentLang].st_mix,      start:tMixStart,  end:tMixEnd,     dur:bigh(mixH),     temp:`${MODES[currentMode].bulkTemp} °C`, note:STR[currentLang].note_mix},
-        {phase:STR[currentLang].st_bulk,     start:tBulkStart, end:tBulkEnd,    dur:bigh(bulkH),    temp:`${MODES[currentMode].bulkTemp} °C`, note:STR[currentLang].note_bulk},
-        {phase:STR[currentLang].st_balling,  start:tBulkEnd,   end:new Date(tBulkEnd.getTime()+hours(0.25)), dur:bigh(0.25), temp:'—', note:STR[currentLang].note_balling},
-        {phase:STR[currentLang].st_proof,    start:tBalling,   end:tBallsEnd,   dur:bigh(ballsH) + (MODES[currentMode].temperHours>0?` + temper ${bigh(MODES[currentMode].temperHours)}`:''), temp:proofTemp, note:STR[currentLang].note_proof},
-        {phase:STR[currentLang].st_bake,     start:tBake,      end:tBake,       dur:'60–90 s', temp:'430–480 °C', note:STR[currentLang].note_bake}
-      ];
-      $('#plan').innerHTML = plan.map(r=>`<div class="plan-row">
-        <div class="title">${r.phase}</div>
-        <div class="num">${fmt(r.start)}</div>
-        <div class="num">${fmt(r.end)}</div>
-        <div class="num">${r.dur}</div>
-        <div>${r.temp}</div>
-        <div>${r.note}</div>
-      </div>`).join('');
-
-      updateFlow({bigaH, bulkH, ballsH});
+            <div class="total-weight">
+                Peso Totale: ${totalTarget.toFixed(0)} g
+            </div>
+        `;
     }
 
-    function quickRecalc(){
-      const count = +$('#numPizzas').value;
-      const bw = +$('#ballWeightQuick').value;
-      const hydrPct = +$('#hydrationQuick').value/100;
-      const saltPct = +$('#saltPct').value/100 || 0.025;
-      const yeastSum = (+$('#yeastBiga').value || 1) + (+$('#yeastFinal').value || 0);
-      const targetDough = Math.max(1, Math.round(count * bw));
-      const flour = Math.max(1, Math.round((targetDough - yeastSum) / (1 + hydrPct + saltPct)));
-      $('#flour').value = flour;
-      $('#hydration').value = (hydrPct*100).toFixed(1);
-      $('#ballWeight').value = bw;
-      compute();
-    }
+    calculate();
+</script>
 
-    function applyMode(){
-      currentMode = $('#modeCold').checked ? 'cold' : 'room';
-      const m = MODES[currentMode];
-      $('#bigaHours').value = m.bigaHours;
-      $('#bigaTemp').value = m.bigaTemp;
-      $('#bulkHours').value = m.bulkHours;
-      $('#bulkTemp').value = m.bulkTemp;
-      $('#ballsHours').value = m.ballsHours;
-      $('#ballsTemp').value = m.ballsTemp;
-      compute();
-    }
-
-    // přepnutí jazyka
-    function applyLang(lang){
-      currentLang = lang;
-      document.documentElement.lang = lang==='en'?'en':'cs';
-      // nav toggle
-      document.querySelectorAll('#langSwitch button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
-      // hlavička
-      $('#t_title').textContent = STR[lang].title;
-      $('#t_modalBtn').textContent = STR[lang].modalBtn;
-      $('#t_support').textContent = STR[lang].support;
-      // svg labels
-      $('#svgLblMix').textContent = STR[lang].svgMix;
-      $('#svgLblBulk').textContent = STR[lang].svgBulk;
-      $('#svgLblBall').textContent = STR[lang].svgBall;
-      $('#svgLblProof').textContent= STR[lang].svgProof;
-      $('#svgLblBake').textContent = STR[lang].svgBake;
-      // quick
-      $('#t_lbl_pizzas').childNodes[0].textContent = STR[lang].lbl_pizzas;
-      $('#t_lbl_ballWeightQuick').childNodes[0].textContent = STR[lang].lbl_ballWeightQuick+' ';
-      $('#t_lbl_hydrQuick').childNodes[0].textContent = STR[lang].lbl_hydrQuick+' ';
-      $('#tip_weight').setAttribute('data-tip', STR[lang].tip_weight);
-      $('#tip_hydr').setAttribute('data-tip', STR[lang].tip_hydr);
-      $('#t_btn_quick').textContent = STR[lang].btn_quick;
-      // basics
-      $('#t_hdr_basics').textContent = STR[lang].hdr_basics;
-      $('#t_btn_recalc').textContent = STR[lang].btn_recalc;
-      $('#t_lbl_flour').childNodes[0].textContent = STR[lang].lbl_flour+' ';
-      $('#tip_flour').setAttribute('data-tip', STR[lang].tip_flour);
-      $('#t_lbl_hydr').childNodes[0].textContent = STR[lang].lbl_hydr+' ';
-      $('#tip_hydr2').setAttribute('data-tip', STR[lang].tip_hydr2);
-      $('#t_lbl_salt').childNodes[0].textContent = STR[lang].lbl_salt+' ';
-      $('#tip_salt').setAttribute('data-tip', STR[lang].tip_salt);
-      $('#t_lbl_yb').childNodes[0].textContent = STR[lang].lbl_yb+' ';
-      $('#tip_yb').setAttribute('data-tip', STR[lang].tip_yb);
-      $('#t_lbl_yf').childNodes[0].textContent = STR[lang].lbl_yf+' ';
-      $('#tip_yf').setAttribute('data-tip', STR[lang].tip_yf);
-      $('#t_lbl_ballWeight').childNodes[0].textContent = STR[lang].lbl_ballWeight+' ';
-      $('#tip_ball').setAttribute('data-tip', STR[lang].tip_ball);
-      $('#t_biga_note').innerHTML = STR[lang].biga_note;
-      // mode
-      $('#t_hdr_mode').textContent = STR[lang].hdr_mode;
-      $('#t_btn_apply').textContent = STR[lang].btn_apply;
-      $('#t_mode_cold').textContent = STR[lang].mode_cold;
-      $('#t_mode_room').textContent = STR[lang].mode_room;
-      $('#t_mode_note').textContent = STR[lang].mode_note;
-      // bake
-      $('#t_hdr_bake').textContent = STR[lang].hdr_bake;
-      $('#t_lbl_bdate').textContent = STR[lang].lbl_bdate;
-      $('#t_lbl_btime').textContent = STR[lang].lbl_btime;
-      $('#t_btn_calc').textContent = STR[lang].btn_calc;
-      $('#t_btn_round').textContent = STR[lang].btn_round;
-      $('#t_bake_note').textContent = STR[lang].bake_note;
-      // right col
-      $('#t_hdr_ings').textContent = STR[lang].hdr_ings;
-      // plan headers & footer
-      $('#t_hdr_plan').textContent = STR[lang].hdr_plan;
-      $('#t_ph1').textContent = STR[lang].ph1;
-      $('#t_ph2').textContent = STR[lang].ph2;
-      $('#t_ph3').textContent = STR[lang].ph3;
-      $('#t_ph4').textContent = STR[lang].ph4;
-      $('#t_ph5').textContent = STR[lang].ph5;
-      $('#t_ph6').textContent = STR[lang].ph6;
-      $('#t_footer').textContent = STR[lang].footer;
-      // modal
-      $('#t_mh2').textContent = STR[lang].mh2;
-      $('#t_m1').textContent = STR[lang].m1;
-      $('#t_m1p').textContent = STR[lang].m1p;
-      $('#t_m2').textContent = STR[lang].m2;
-      $('#t_m2p').textContent = STR[lang].m2p;
-      $('#t_m3').textContent = STR[lang].m3;
-      $('#t_m3ul').innerHTML = STR[lang].m3li.map(li=>`<li>${li}</li>`).join('');
-      $('#t_m4').textContent = STR[lang].m4;
-      $('#t_m4p').textContent = STR[lang].m4p;
-      $('#t_m4ul').innerHTML = STR[lang].m4ul.map(li=>`<li>${li}</li>`).join('');
-      $('#t_m4warn').innerHTML = '<strong>'+(lang==='cs'?'Nevýhoda:':'Downside:')+'</strong> '+STR[lang].m4warn;
-      $('#t_tab_hdr').textContent = STR[lang].tab_hdr;
-      $('#t_th1').textContent = STR[lang].th1;
-      $('#t_th2').textContent = STR[lang].th2;
-      $('#t_th3').textContent = STR[lang].th3;
-      $('#t_th4').textContent = STR[lang].th4;
-      $('#t_th5').textContent = STR[lang].th5;
-      $('#t_th6').textContent = STR[lang].th6;
-      // rebuild table body (kvůli jazykům)
-      $('#t_tableBody').innerHTML = STR[lang].tab_rows.map(r=>`<tr style="background:#0f131a;border:1px solid #202635"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('');
-
-      // přepočítej s novou lokalizací dat/časů + textů
-      compute();
-    }
-
-    // events (fixed: guard nulls, attach after DOMContentLoaded)
-document.addEventListener('DOMContentLoaded', () => {
-  const on = (sel, ev, fn) => { const el = document.querySelector(sel); if (el) el.addEventListener(ev, fn); };
-
-  on('#calc','click', compute);
-  on('#recalcBasics','click', compute);
-  on('#applyMode','click', applyMode);
-  on('#quickCalc','click', quickRecalc);
-  on('#bakeTime','change', ()=>{
-    const dt = readBakeDateTime();
-    const r = roundToHalfHour(dt);
-    document.getElementById('bakeTime').value = `${String(r.getHours()).padStart(2,'0')}:${String(r.getMinutes()).padStart(2,'0')}`;
-  });
-  on('#langSwitch','click', (e)=>{
-    const b = e.target.closest('button[data-lang]');
-    if(!b) return;
-    applyLang(b.dataset.lang);
-  });
-
-  // init
-  setBakeToNextHalfHour();
-  applyMode();
-  quickRecalc();
-  applyLang('cs'); // výchozí čeština
-});
-// init (legacy marker for compatibility)
-
-    (function init(){
-      setBakeToNextHalfHour();
-      applyMode();
-      quickRecalc();
-      applyLang('cs'); // výchozí čeština
-    })();
-  /* Fix: recipeInfo bude vždy statický – CZ/EN podle aktuálního jazyka */
-  (function(){
-  const STATIC = {
-    cs: "Základní recept pro 4 pizzy, hmotnost bochánku 280 g, cílová hydratace 66.0%",
-    en: "Base recipe for 4 pizzas, dough ball weight 280 g, target hydration 66.0%"
-  };
-
-  function currentLangGuess(){
-    // pokud aplikace používá globální currentLang, vezmeme ho
-    if (typeof currentLang !== "undefined") return currentLang;
-    // fallback podle <html lang>
-    return (document.documentElement.lang || "cs").toLowerCase().startsWith("en") ? "en" : "cs";
-  }
-
-  function setStaticRecipeInfo(){
-    const el = document.getElementById("recipeInfo");
-    if (!el) return;
-    const lang = currentLangGuess();
-    el.textContent = STATIC[lang] || STATIC.cs;
-  }
-
-  // 1) Při změně jazyka (pokud tvůj kód vysílá událost app:language)
-  try {
-    window.addEventListener("app:language", setStaticRecipeInfo);
-  } catch(e){}
-
-  // 2) Přepíšeme compute tak, aby po každém přepočtu text zůstal statický
-  if (typeof window.compute === "function") {
-    const _origCompute = window.compute;
-    window.compute = function(){
-      const out = _origCompute.apply(this, arguments);
-      setStaticRecipeInfo();
-      return out;
-    };
-  }
-
-  // 3) Nastav při načtení
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setStaticRecipeInfo);
-  } else {
-    setStaticRecipeInfo();
-  }
-
-  // 4) Pro jistotu ještě jednou hned po aktuálním event loopu
-  setTimeout(setStaticRecipeInfo, 0);
-  })();
-  </script>
 </body>
 </html>
